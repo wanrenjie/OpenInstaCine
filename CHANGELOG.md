@@ -4,6 +4,9 @@
 
 ### Added
 
+- Android: Media can sign in to Google Drive and upload cached originals to a chosen Drive folder.
+  On camera Wi-Fi the phone hops to the internet, uploads, then rejoins the same camera. Tokens stay
+  in the Android Keystore. Untested on hardware.
 - iOS and Android: Settings, System, Help & Feedback has Request a feature, which opens a new idea in
   the project's GitHub Discussions.
 - iOS and Android: Multiview's LAYOUT button opens a layout picker with Center stage, Side by

@@ -49,6 +49,7 @@ Needs Xcode 26, XcodeGen and `just`. Run from the repository root.
 | `just luna-official-xc device` | XCUITest driver for the official Insta360 app (lab captures) |
 | `just lab-setup`, `just luna-view` | Python venv and the Mac live-view lab |
 | `just android-build`, `just android-check` | Android debug APK, unit tests and lint |
+| [`docs/android-google-drive.md`](android-google-drive.md) | Android Google Drive OAuth client, SHA-1 and local Web client ID |
 | `just sentry-test`, `just testflight-notes`, `just android-play-notes` | Release tooling checks ([`RELEASE.md`](RELEASE.md)) |
 
 ## Simulator live testing rig

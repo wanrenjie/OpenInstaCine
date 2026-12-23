@@ -75,10 +75,11 @@ Other Insta360 cameras are not supported.
 - **Review before striking the set.** Browse clips and stills on the camera, star the keepers,
   delete bad takes, and play the `.lrv` proxy back with the same scopes and assists as live view.
 - **Ship it with the look baked in.** Export with a built-in or custom LUT, native share, and
-  optional [Frame.io](https://www.frame.io/) upload with your own Adobe app keys.
+  optional [Frame.io](https://www.frame.io/) upload with your own Adobe app keys. Android can also
+  upload cached originals to your Google Drive after you sign in.
 
 iPhone and iPad are the daily driver. Android has the monitor, assists, camera and gimbal control,
-Deep Track and playback. **iOS only today:** LUT bake on export, Frame.io upload, Apple Watch,
+Deep Track, playback and Google Drive upload. **iOS only today:** LUT bake on export, Frame.io upload, Apple Watch,
 AirPods head tracking and the flat I-Log preview. **Not on the Luna:** live audio control and
 meters (the camera sets audio on its own screen). Cameras › Add setup moves the Luna onto a
 router's Wi-Fi or this phone's hotspot (station mode) as in every OpenCine app. Multiview shows up
@@ -183,6 +184,7 @@ Play closed testing is in [`docs/android-play-ci.md`](docs/android-play-ci.md).
 - **[Docs](https://opencapture.org/openinstacine/docs/)**: protocol, iOS and Android apps, and how to build.
   Keep them current in the same PR ([standard](https://opencapture.org/openinstacine/docs/contribute/documentation/)).
 - [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md): layout, Simulator rig, DEBUG remote, Mac live-view lab
+- [`docs/android-google-drive.md`](docs/android-google-drive.md): Android Google Drive sign-in and upload
 - [`docs/implementation/luna-ios-status.md`](docs/implementation/luna-ios-status.md): feature status and parity with OpenPocketCine
 - [`docs/SHARED-MONITOR-ENGINE.md`](docs/SHARED-MONITOR-ENGINE.md): multi-brand design intent (2026-09-06)
 - [`docs/RELEASE.md`](docs/RELEASE.md): TestFlight and Play release process

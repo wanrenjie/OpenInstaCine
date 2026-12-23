@@ -23,9 +23,16 @@ import com.opencapture.opencine.cameracontrols.MonitorLegalDocumentScreen
 import com.opencapture.opencine.cameracontrols.MonitorLegalPage
 import com.opencapture.opencine.runtime.MonitorHDRDisplay
 import com.opencapture.openinstacine.monitor.diagnostics.AppDiagnostics
+import com.opencapture.openinstacine.monitor.drive.GoogleDriveAccountSheet
+import com.opencapture.openinstacine.monitor.drive.GoogleDriveRedirectActivity
+import com.opencapture.openinstacine.monitor.drive.AndroidGoogleDriveAuthorizer
+import com.opencapture.openinstacine.monitor.drive.rememberDriveActivity
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -86,6 +93,13 @@ open class MainActivity : ComponentActivity() {
         applyMonitorSystemBars(window, hideSystemNavigation || playbackHidesSystemNavigation)
     }
 
+    private val driveRedirect = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val callback = intent?.getStringExtra(GoogleDriveRedirectActivity.EXTRA_CALLBACK) ?: return
+            if (::model.isInitialized) lifecycleScope.launch { model.googleDrive.completeRedirect(callback) }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { !launch.firstFrameDrawn }
         super.onCreate(savedInstanceState)
@@ -99,6 +113,11 @@ open class MainActivity : ComponentActivity() {
             }
         }
         model.gimbalGamepad.ensureListening(this, model)
+        model.googleDrive.hostActivity = this
+        val driveFilter = IntentFilter(GoogleDriveRedirectActivity.ACTION_REDIRECT)
+        androidx.core.content.ContextCompat.registerReceiver(
+            this, driveRedirect, driveFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         remoteShutter = MonitorRemoteShutter(applicationContext, "OpenInstaCineRemoteShutter")
         launch.setContent(this) {
             OpenInstaCineTheme {
@@ -108,7 +127,8 @@ open class MainActivity : ComponentActivity() {
                 CompositionLocalProvider(LocalOperatorHaptics provides haptics, LocalMonitorDeliveryCoordinator provides delivery,
                     LocalMonitorRemoteShutter provides remoteShutter) {
                     OpenInstaCineApp(model)
-                    MonitorOperatorDeliveryChrome(delivery, InstaMediaShare, { MediaHTTP.playbackMIMEType(it.name) })
+                    MonitorOperatorDeliveryChrome(delivery, InstaMediaShare, { MediaHTTP.playbackMIMEType(it.name) },
+                        remoteDisplayName = com.opencapture.openinstacine.monitor.drive.GoogleDriveConfig.DISPLAY_NAME)
                 }
             }
         }
@@ -132,6 +152,8 @@ open class MainActivity : ComponentActivity() {
         AppDiagnostics.manualReport.setForeground(true)
         if (::model.isInitialized) {
             model.shell.setSceneActive(true)
+            model.googleDrive.hostActivity = this
+            model.googleDrive.refresh()
             model.gimbalGamepad.ensureListening(this, model)
         }
     }
@@ -149,7 +171,17 @@ open class MainActivity : ComponentActivity() {
         return super.dispatchKeyEvent(event)
     }
 
+    @Deprecated("Play Services authorization still returns through the activity result.")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == AndroidGoogleDriveAuthorizer.REQUEST_CODE && ::model.isInitialized) {
+            lifecycleScope.launch { model.googleDrive.completeResolution(this@MainActivity, data) }
+        }
+    }
+
     override fun onDestroy() {
+        if (::model.isInitialized) model.googleDrive.hostActivity = null
+        runCatching { unregisterReceiver(driveRedirect) }
         if (::remoteShutter.isInitialized) remoteShutter.close()
         super.onDestroy()
     }
@@ -255,6 +287,11 @@ private fun OpenInstaCineApp(model: AppModel) {
                 if (showLive) Text(label, color = BrandColors.accent, style = LiveType.mono(10f), modifier = Modifier.align(Alignment.TopCenter).background(BrandColors.background).padding(horizontal = 8.dp, vertical = 3.dp))
             }
             model.legal?.let { page -> if (!showLive && stage == null) MonitorLegalDocumentScreen(InstaLegalDocuments, page) { model.legal = null } }
+            if (model.googleDriveSheetOpen) {
+                GoogleDriveAccountSheet(model.googleDrive, rememberDriveActivity()) {
+                    model.googleDriveSheetOpen = false
+                }
+            }
             // A stream that outlives the monitor (camera lost, Multiview opened) stays visible
             // and stoppable here; hidden while the monitor shows its Go live control.
             model.liveStream?.let {

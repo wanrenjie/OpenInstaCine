@@ -163,7 +163,7 @@ scope of the included asset are recorded in
 ## Build-resolved dependencies
 
 Android's Gradle catalog records the versions of Kotlin/coroutines, AndroidX/Compose/Media3,
-OkHttp, Kyant UI libraries and ML Kit used by the inherited native shell. See
+OkHttp, Kyant UI libraries, ML Kit, Play Services Auth and AndroidX Browser used by the inherited native shell. See
 [`Apps/Android/gradle/libs.versions.toml`](Apps/Android/gradle/libs.versions.toml) and the module
 build files for the actual dependency declarations. Their upstream license metadata remains
 with the resolved artifacts. This list of vendored-code/resource notices is not a claim to

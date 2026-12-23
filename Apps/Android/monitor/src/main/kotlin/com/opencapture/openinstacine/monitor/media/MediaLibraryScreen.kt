@@ -6,6 +6,20 @@ import com.opencapture.opencine.appkit.*
 import com.opencapture.opencine.cameracontrols.*
 import com.opencapture.opencine.vocabulary.MediaFile
 import com.opencapture.opencine.vocabulary.MediaClipFormatting
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.opencapture.monitorui.MonitorPalette
+import com.opencapture.monitorui.MonitorTypography
 import com.opencapture.openinstacine.monitor.AppModel
 import com.opencapture.openinstacine.monitor.LocalMonitorGlass
 import com.opencapture.opencine.insta360.shell.ConnectionPhase
@@ -84,8 +98,20 @@ fun MediaLibraryScreen(model: AppModel, onClose: () -> Unit) {
             presentationChanged = { shown -> activity?.playbackHidesSystemNavigation = shown; activity?.updateSystemBars() },
             host = mediaHost,
             overlays = {
+                Text(
+                    if (model.googleDrive.isConnected) "Google Drive" else "Sign in to Google Drive",
+                    style = MonitorTypography.text(12f),
+                    color = MonitorPalette.text,
+                    modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding()
+                        .padding(top = 56.dp, end = 12.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MonitorPalette.surface)
+                        .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
+                        .clickable { model.googleDriveSheetOpen = true }
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                )
                 MediaDeliveryHost(files = deliveryFiles, controller = controller, onDismissPopup = { deliveryFiles = null },
-                    onPresentationChange = { deliveryActive = it })
+                    onPresentationChange = { deliveryActive = it }, drive = model.googleDrive)
             })
     }
 }

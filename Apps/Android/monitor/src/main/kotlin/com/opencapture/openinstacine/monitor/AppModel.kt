@@ -63,6 +63,8 @@ import com.opencapture.opencine.insta360.luna.LunaIntegration
 import com.opencapture.openinstacine.monitor.assists.LiveAssistState
 import com.opencapture.openinstacine.monitor.assists.createLiveAssistState
 import com.opencapture.openinstacine.monitor.diagnostics.DiagnosticCenter
+import com.opencapture.openinstacine.monitor.drive.GoogleDriveController
+import com.opencapture.openinstacine.monitor.drive.LunaGoogleDriveHop
 import com.opencapture.openinstacine.monitor.pairing.addSetupFlow
 import com.opencapture.openinstacine.monitor.session.PocketCameraSession
 import com.opencapture.openinstacine.monitor.session.SHELL_WAYPOINT_WIDE_HFOV_DEG
@@ -188,6 +190,15 @@ class AppModel(
         OperatorPrefs.cameraPresetStore(appContext), shell) { session.multiviewDispatchAdmission() }
 
     val savedCameras: List<SavedCamera> get() = cameras.state.value.saved
+    /** Google Drive sign-in, folder choice and upload. Tokens stay in the Keystore store. */
+    val googleDrive = GoogleDriveController(
+        appContext,
+        hopCamera = LunaGoogleDriveHop(this),
+        borrowed = { isBorrowed },
+        cameraId = { cameras.state.value.connected?.saved?.id },
+        scope = scope,
+    )
+    var googleDriveSheetOpen by mutableStateOf(false)
     /**
      * The problem report, owned by the app root (A2-24): the cameras page and Settings both open
      * it here, so a draft outlives the camera session ending and the Settings cover closing.
