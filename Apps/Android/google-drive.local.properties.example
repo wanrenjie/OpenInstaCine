@@ -1,0 +1,7 @@
+# Copy to google-drive.local.properties (gitignored) or set GOOGLE_DRIVE_WEB_CLIENT_ID.
+# Create a Google Cloud project, enable the Drive API, and add:
+# - an Android OAuth client for com.opencapture.openinstacine and
+#   com.opencapture.openinstacine.debug, each with that build's SHA-1
+# - a Web OAuth client; paste that client ID here so the app can keep a refresh token
+# Never commit a filled file.
+webClientId=YOUR_WEB_CLIENT_ID.apps.googleusercontent.com

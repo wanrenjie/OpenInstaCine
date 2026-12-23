@@ -1,8 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.library)
     // BuildConfig.SENTRY_DSN_ANDROID: the CI secret, else the ignored .local/reliability.properties.
     id("com.opencapture.opencine.reporting")
     alias(libs.plugins.kotlin.compose)
+}
+
+fun googleDriveWebClientId(): String {
+    val properties = Properties()
+    val local = rootProject.file("google-drive.local.properties")
+    if (local.isFile) local.inputStream().use { properties.load(it) }
+    val value = (System.getenv("GOOGLE_DRIVE_WEB_CLIENT_ID") ?: properties.getProperty("webClientId").orEmpty()).trim()
+    val cleaned = if (value.isEmpty() || value.startsWith("YOUR_")) "" else value
+    return cleaned.replace("\\", "\\\\").replace("\"", "\\\"")
 }
 
 val supportedAndroidAbi = "arm64-v8a"
@@ -37,6 +48,7 @@ android {
         buildConfigField("int", "VERSION_CODE", "$resolvedVersionCode")
         buildConfigField("String", "SOURCE_REVISION", "\"unknown\"")
         buildConfigField("String", "BUILD_IDENTITY", "\"unknown\"")
+        buildConfigField("String", "GOOGLE_DRIVE_WEB_CLIENT_ID", "\"${googleDriveWebClientId()}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The reporting adapter's manifest binds io.sentry.proguard-uuid to this placeholder. The app
         // fills it for release; this module's instrumented test APK merges it too and needs a value.
@@ -237,6 +249,8 @@ dependencies {
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
     implementation(libs.okhttp)
+    implementation(libs.play.services.auth)
+    implementation(libs.androidx.browser)
     implementation(libs.mlkit.face.detection)
     // The shared reporting adapter: appkit's reporting sink, transport and problem report upload on
     // the Sentry SDK (sentry-android comes with it, at the version OpenCine pins).

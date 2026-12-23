@@ -135,6 +135,8 @@ class OperatorSetupContractTest {
         assertTrue(privacy.contains(MonitorSettingsCopy.reliabilityReportsPrivacy))
         assertFalse(privacy.contains("Frame.io"))
         assertTrue(privacy.contains("Android or the app you pick"))
+        assertTrue(privacy.contains("Google Drive"))
+        assertTrue(privacy.contains("Android Keystore"))
         assertFalse(privacy.contains("Apple"))
         assertTrue(privacy.contains("support@opencapture.org"))
         assertTrue(privacy.contains("optional and off by default"))

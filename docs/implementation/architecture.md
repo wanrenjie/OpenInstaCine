@@ -123,8 +123,8 @@ model and protects work across camera switches. Luna advertises no camera-media
 capability, so this does not claim a working Luna catalog/download/delete path.
 Local footage review and explicit replay can exercise the shared player. Apple
 retains its Frame.io delivery and LUT bake implementations; configuration is
-absent by default. Android retains its existing system-share/delivery scope;
-Apple-only baseline features were not invented as Android parity claims.
+absent by default. Android delivers through system share, Photos, and Google
+Drive upload owned by this app; see [Android Google Drive](../android-google-drive.md).
 
 The palette changes app accents to `#FFCF00` while retaining charcoal neutrals,
 fonts, Lucide icons and semantic image-analysis colors. The exact surface

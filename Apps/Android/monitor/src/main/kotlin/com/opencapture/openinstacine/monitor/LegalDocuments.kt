@@ -20,6 +20,7 @@ What stays on this phone
 • Saved camera names and last SSID. The camera Wi-Fi password is stored in the Android Keystore on this phone only.
 • Operator preferences such as Keep Screen Awake and the last LUT look.
 • Imported .cube files you choose to open.
+• Google Drive sign-in tokens, kept in the Android Keystore on this phone only.
 
 What never leaves the phone
 • Live HEVC, camera telemetry, and pairing traffic stay on the local link. We do not operate a cloud.
@@ -27,6 +28,7 @@ What never leaves the phone
 Third parties
 • Google may process permission prompts and OS diagnostics under its own policies. Play betas may send crash reports to the developer under Google terms.
 • Saving a clip or using the share sheet is something you start. Android or the app you pick then handles that file.
+• Uploading to Google Drive is something you start after you sign in. Google then stores the clips you chose in the Drive folder you picked, under Google's terms.
 • AF-C face boxes are computed on this phone from the live preview. Face geometry is not uploaded.
 • The source is at github.com/erik-sutton95/OpenInstaCine.
 
