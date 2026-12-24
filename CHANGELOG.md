@@ -4,6 +4,7 @@
 
 ### Added
 
+- Android: OpenInstaCine Sync is a separate app that connects to a Luna, browses its clips and photos, and uploads the selected originals to Google Drive. It does not include the live monitor.
 - Android: Media can sign in to Google Drive and upload cached originals to a chosen Drive folder.
   On camera Wi-Fi the phone hops to the internet, uploads, then rejoins the same camera. Tokens stay
   in the Android Keystore. Untested on hardware.

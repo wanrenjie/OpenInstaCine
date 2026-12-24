@@ -2,7 +2,7 @@
 pluginManagement { includeBuild("../../../OpenCine/Android/build-logic"); repositories { google(); mavenCentral(); gradlePluginPortal() } }
 dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
 rootProject.name = "OpenInstaCine"
-include(":app", ":monitor")
+include(":app", ":monitor", ":sync")
 
 // Candidate: the OpenCine platform build from a sibling checkout (~/Work/OpenCine next to this
 // repository), pinned by SHA in opencine-pins.txt: shared Compose UI, common camera contracts,

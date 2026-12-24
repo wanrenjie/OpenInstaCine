@@ -427,7 +427,7 @@ jobs:
           - part: JVM tests
             tasks: :monitor:testDebugUnitTest
           - part: debug build and lint
-            tasks: :app:assembleDebug :app:lintDebug :monitor:lintDebug
+            tasks: :app:assembleDebug :sync:assembleDebug :app:lintDebug :monitor:lintDebug :sync:lintDebug
           # R8 only runs in the release bundle, and :app:verifyReleaseComponentRegistrars
           # (OpenCine's dex check) fails when it strips the ML Kit ComponentRegistrar
           # constructors (OPENINSTACINE-ANDROID-1). Unsigned without the Play keystore.
