@@ -185,6 +185,7 @@ Play closed testing is in [`docs/android-play-ci.md`](docs/android-play-ci.md).
   Keep them current in the same PR ([standard](https://opencapture.org/openinstacine/docs/contribute/documentation/)).
 - [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md): layout, Simulator rig, DEBUG remote, Mac live-view lab
 - [`docs/android-google-drive.md`](docs/android-google-drive.md): Android Google Drive sign-in and upload
+- [`docs/android-sync.md`](docs/android-sync.md): Android app for browsing a Luna and uploading clips to Google Drive
 - [`docs/implementation/luna-ios-status.md`](docs/implementation/luna-ios-status.md): feature status and parity with OpenPocketCine
 - [`docs/SHARED-MONITOR-ENGINE.md`](docs/SHARED-MONITOR-ENGINE.md): multi-brand design intent (2026-09-06)
 - [`docs/RELEASE.md`](docs/RELEASE.md): TestFlight and Play release process

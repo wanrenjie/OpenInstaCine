@@ -119,7 +119,7 @@ android-build:
     cd Apps/Android && JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk}" ./gradlew :app:assembleDebug
 
 android-check:
-    cd Apps/Android && JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk}" ./gradlew :app:assembleDebug :monitor:testDebugUnitTest :app:lintDebug :monitor:lintDebug
+    cd Apps/Android && JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk}" ./gradlew :app:assembleDebug :sync:assembleDebug :monitor:testDebugUnitTest :app:lintDebug :monitor:lintDebug :sync:lintDebug
 
 # --- Release (docs/RELEASE.md, docs/testflight-ci.md, docs/android-play-ci.md) ---
 
